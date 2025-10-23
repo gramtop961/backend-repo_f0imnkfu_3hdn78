@@ -41,6 +41,14 @@ class Product(BaseModel):
 # Add your own schemas here:
 # --------------------------------------------------
 
+class Counter(BaseModel):
+    """
+    Simple counter value stored in the database.
+    Collection name: "counter"
+    """
+    key: str = Field("main", description="Identifier for the counter document")
+    value: int = Field(0, description="Current counter value")
+
 # Note: The Flames database viewer will automatically:
 # 1. Read these schemas from GET /schema endpoint
 # 2. Use them for document validation when creating/editing
